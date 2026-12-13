@@ -587,16 +587,27 @@
 
     if (G.fas !== 'spel') { return; }   /* fri lek på festen — inga dragkontroller */
 
+    var igen = (who === 'du' && last === 4) || (who === 'kotten' && last === 9);
     if (who === 'du') {
       if (vaxt > 0 && G.stjarnor < 5) { G.stjarnor++; pling(); }
-      if (last === 4) {
-        say('Sista bären hamnade i din korg! En gång till!', true);
-      }
-    } else if (last === 9) {
-      say('Oj, jag tar den!', true);
     }
 
     if (radTom(true) || radTom(false)) { slut(); return; }
+
+    /* sista bäret i den egna korgen ger en gång till – så som rösten lovar */
+    if (igen && who === 'du') {
+      say('Sista bäret hamnade i din korg! En gång till!', true);
+      G.runda++;
+      G.hintT = G.runda;
+      G.tid = 0;
+      return;
+    }
+    if (igen) {
+      say('Min korg! Jag får en gång till.', true);
+      G.runda++;
+      efter(2200, kottensDrag);
+      return;
+    }
 
     if (who === 'du') {
       G.turn = 'kotten';
@@ -631,7 +642,9 @@
     var vald = cand[0], best = -1;
     for (i = 0; i < cand.length; i++) {
       var k = cand[i];
-      var score = (lastSlot(k, 'kotten') === 9 ? 2.5 : 0) + G.b[k] * 0.3 + Math.random() * 2.2;
+      /* Kotten väljer på måfå: när den siktade på sin korg och tog de största skålarna vann
+         den fyra spel av fem mot ett barn som väljer fritt – en svag motståndare ska den vara */
+      var score = Math.random();
       if (score > best) { best = score; vald = k; }
     }
     startSow(vald, 'kotten');

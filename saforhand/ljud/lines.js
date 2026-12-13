@@ -3,7 +3,6 @@ window.__ROST = {
  "Ta en skål med bär och så framåt.": "saforhand-02",
  "Välj en skål med bär.": "saforhand-03",
  "Nu är det min tur.": "saforhand-04",
- "Oj, jag tar den!": "saforhand-05",
  "Ett": "saforhand-06",
  "Två": "saforhand-07",
  "Tre": "saforhand-08",
@@ -17,7 +16,6 @@ window.__ROST = {
  "Elva": "saforhand-16",
  "Tolv": "saforhand-17",
  "Inget": "saforhand-18",
- "Sista bären hamnade i din korg! En gång till!": "saforhand-19",
  "Vi räknar!": "saforhand-20",
  "Du fick": "saforhand-21",
  "Kotten fick": "saforhand-22",
@@ -26,5 +24,7 @@ window.__ROST = {
  "Min korg har fler bär! En gång till?": "saforhand-25",
  "Lika många! Vilket bra spel!": "saforhand-26",
  "Bra spelat!": "saforhand-27",
- "Nu leker vi bara!": "saforhand-28"
+ "Nu leker vi bara!": "saforhand-28",
+ "Sista bäret hamnade i din korg! En gång till!": "saforhand-29",
+ "Min korg! Jag får en gång till.": "saforhand-30"
 };
